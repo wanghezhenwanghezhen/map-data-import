@@ -1,0 +1,55 @@
+{
+  "sourceImageSHA256": "a652b873dd79757f99f04b6da9d2dfe6ff246760897ba41b0bb2dabe60325d80",
+  "frame": [
+    0,
+    0,
+    30,
+    20
+  ],
+  "grid": [
+    3,
+    2
+  ],
+  "unitsPerCell": 5,
+  "palette": {
+    "blank": [
+      255,
+      255,
+      255
+    ],
+    "building": [
+      200,
+      220,
+      232
+    ],
+    "road": [
+      208,
+      213,
+      216
+    ]
+  },
+  "annotations": [
+    {
+      "id": "plan/a",
+      "name": "示例书屋",
+      "kind": "building",
+      "rect": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "plan/b",
+      "name": "示例公寓",
+      "kind": "building",
+      "rect": [
+        2,
+        0,
+        1,
+        1
+      ]
+    }
+  ]
+}
