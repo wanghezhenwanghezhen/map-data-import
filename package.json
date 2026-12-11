@@ -1,6 +1,6 @@
 {
   "name": "map-data-import",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "OSM and calibrated plan import, versioned source intake and per-stage research",
   "type": "module",
   "engines": {
@@ -8,7 +8,8 @@
   },
   "bin": {
     "map-data-import": "bin/map-data-import.js",
-    "map-data-import-mcp": "bin/mcp.js"
+    "map-data-import-mcp": "bin/mcp.js",
+    "map-import-order": "bin/work-order.mjs"
   },
   "repository": {
     "type": "git",
@@ -22,7 +23,8 @@
     "README.md",
     "LICENSE",
     "THIRD-PARTY-NOTICES.md",
-    "scripts"
+    "scripts",
+    "CODEX.md"
   ],
   "scripts": {
     "test": "node --test"

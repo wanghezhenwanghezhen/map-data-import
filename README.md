@@ -1,5 +1,9 @@
 # 地图数据导入 · Map Data Import
 
+## Codex 工单接入
+
+接收白模工单、场地约束与有依据的分体设计，生成带版本的地图快照。已有 Node.js 22.13+ 时，工单入口可以单文件运行。打开 [Codex 使用说明](CODEX.md) 获取可复制的提示词、离线入口及验证方法。
+
 把 OSM XML/PBF 或带图例的规划图整理成带修订的地图清单。可按栋匹配制作资料、发现缺项、对地标按阶段提问，并将已有补楼提案交给人审。导完即可单独使用 JSON 清单；需要预览或建模时，把文件交给[白模分析](https://github.com/wanghezhenwanghezhen/map-white-model)。
 
 ## 安装
@@ -7,7 +11,7 @@
 需要 Node.js 22.13 或更高版本。读取 OSM、识别规划图及导入商店总表时，还需 Python 3.11 或更高版本。全局安装正式发布包：
 
 ```sh
-npm install --global https://github.com/wanghezhenwanghezhen/map-data-import/releases/download/v1.0.0/map-data-import-1.0.0.tgz
+npm install --global https://github.com/wanghezhenwanghezhen/map-data-import/releases/download/v1.1.0/map-data-import-1.1.0.tgz
 map-data-import --help
 ```
 
