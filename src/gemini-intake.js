@@ -1,3 +1,4 @@
+import {productionRows} from './buildings.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
@@ -20,7 +21,7 @@ function httpError(message,status){
 // A local caller chooses the object. Only its public names and the question go to the relay.
 export function subjectOf(input,parcelID,memberID){
   const fixed=input.schema==='qianyu.city-production/2';
-  const parcels=fixed?input.rows:input.parcels;
+  const parcels=fixed?input.rows:productionRows(input);
   const p=parcels?.find(v=>v.id===parcelID);
   const m=(fixed?p?.massingTasks:p?.members)?.find(v=>(fixed?v.componentId:v.id)===memberID);
   const revision=fixed?input.planSha256:input.revision;

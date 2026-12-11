@@ -2,16 +2,32 @@
 
 ## Codex 工单接入
 
+推荐使用 [地图白模工作流](https://github.com/wanghezhenwanghezhen/map-production-workflow/tree/v1.0.0)。将 [单链接说明](https://raw.githubusercontent.com/wanghezhenwanghezhen/map-production-workflow/v1.0.0/CODEX.md) 附在单次工单里即可查阅，无需全局安装。使用统一的 1.2.0 工具组合，先复核要求再设计。底模、地形和生产导出仍由宿主管理。
+
 接收白模工单、场地约束与有依据的分体设计，生成带版本的地图快照。已有 Node.js 22.13+ 时，工单入口可以单文件运行。打开 [Codex 使用说明](CODEX.md) 获取可复制的提示词、离线入口及验证方法。
 
 把 OSM XML/PBF 或带图例的规划图整理成带修订的地图清单。可按栋匹配制作资料、发现缺项、对地标按阶段提问，并将已有补楼提案交给人审。导完即可单独使用 JSON 清单；需要预览或建模时，把文件交给[白模分析](https://github.com/wanghezhenwanghezhen/map-white-model)。
+
+### 从已有地图规划接单
+
+在当前工单目录先执行 `node .map-tools/work-order.mjs --inspect --out review.json`。对照工单填写复核人、原因、原约束和人工项。按 [完整示例与命令](CODEX.md) 编写 `design.json`，为每栋指定稳定 ID，桥连接两栋楼的 ID。然后执行以下命令。
+
+```sh
+node .map-tools/work-order.mjs --strict --constraints review.json --design design.json --out source.json --sheets sheets.json
+node .map-tools/work-order-model.mjs --strict --constraints review.json --input source.json --check
+node .map-tools/work-order-model.mjs --strict --constraints review.json --input source.json
+```
+
+一个工单保留一份地块模型。`sheets.json` 为逐栋白模初单，完整包的 `intake` 与分析命令另出每栋四阶段制作单。平台使用 `output/model.mjs` 和仅含入口的 `output/manifest.json`。已有底模或返修时两次白模命令都加 `--out 新候选目录`，经复核后由宿主导出。数字识别覆盖部分明确表述，不能替代原文和设计检查。
+
+如需先取证，导入时以 `--roster roster.json` 替代 `--design`，写 `roster-source.json`。可用完整包执行 `intake → research → evidence → intake --evidence … --review …`。按[逐栋取证流程](https://github.com/wanghezhenwanghezhen/map-production-workflow/blob/v1.0.0/references/research.md)复核来源和适用范围，设计阶段追加 `--roster-source roster-source.json --intake reviewed.json`。仅在获准时才使用付费接口。
 
 ## 安装
 
 需要 Node.js 22.13 或更高版本。读取 OSM、识别规划图及导入商店总表时，还需 Python 3.11 或更高版本。全局安装正式发布包：
 
 ```sh
-npm install --global https://github.com/wanghezhenwanghezhen/map-data-import/releases/download/v1.1.0/map-data-import-1.1.0.tgz
+npm install --global https://github.com/wanghezhenwanghezhen/map-data-import/releases/download/v1.2.0/map-data-import-1.2.0.tgz
 map-data-import --help
 ```
 

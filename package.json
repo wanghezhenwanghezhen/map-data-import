@@ -1,6 +1,6 @@
 {
   "name": "map-data-import",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "OSM and calibrated plan import, versioned source intake and per-stage research",
   "type": "module",
   "engines": {
@@ -23,7 +23,8 @@
     "README.md",
     "LICENSE",
     "THIRD-PARTY-NOTICES.md",
-    "scripts",
+    "scripts/*.py",
+    "scripts/requirements.txt",
     "CODEX.md"
   ],
   "scripts": {

@@ -1,3 +1,5 @@
+import {importReview} from './review-evidence.js';
+import {productionRows,identity} from './buildings.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -57,7 +59,7 @@ function resolveRoute(p,binding,catalog,base){
     }catch(e){issues.push(kind+':'+(e.code??e.message));}
   }
   return {category:category??null,method:category==='地标建筑'?'gemini-stage-gaps':category?'versioned-library':'await-classification',
-    basis:binding.basis??(classified?'snapshot.classification':mapped.length?p.sourceRef:null),alternatives,
+    basis:binding.basis??p.classification?.basis?.category??(classified?'snapshot.classification':mapped.length?p.sourceRef:null),alternatives,
     decision:binding.categoryDecision??null,sources,issues,
     status:issues.length?'needs-review':category==='地标建筑'?'research-by-gap':'matched'};
 }
@@ -99,14 +101,14 @@ export function sourceIntake(opt){
   const bytes=fs.readFileSync(opt.input),project=validate(JSON.parse(bytes.toString('utf8')));
   need(project.schema==='map-edit-assist.source/1' && project.stage==='candidate','Expected source snapshot');
   const config=opt.production?read(opt.production):{revision:project.revision,bindings:[]};
-  checkConfig(config,project);
-  const claims=opt.claims?read(opt.claims):{revision:project.revision,records:[]};
+  checkConfig(config,{...project,parcels:productionRows(project)});
+  const claims=importReview(project,opt,opt.claims?read(opt.claims):{revision:project.revision,records:[]});
   applyClaims(project,claims);
-  const entities=project.parcels.map(p=>{
+  const entities=productionRows(project).map(p=>{
     const b=config.bindings.find(v=>v.entityId===p.id)??{};
     const route=resolveRoute(p,b,config.catalog??[],path.dirname(path.resolve(opt.production??opt.input)));
     const facts=shared(p);
-    return {id:p.id,name:p.name,route,facts,cards:stages.map(stage=>({stage,...stageFacts(facts,stage)}))};
+    return {id:p.id,name:p.name,...identity(p),route,facts,cards:stages.map(stage=>({stage,...stageFacts(facts,stage)}))};
   });
   const report={schema:'map-edit-assist.intake/1',revision:project.revision,inputSha256:digest(bytes),mapId:project.mapId,
     configSha256:opt.production?digest(fs.readFileSync(opt.production)):null,claims,entities};
@@ -122,7 +124,7 @@ export async function stageResearch(opt,channel={},askTurn){
   need(entity?.route.category==='地标建筑' && !entity.route.issues.length && card,'Expected resolved landmark and stage');
   let gaps=card.gaps.filter(field=>!card.conflicts.includes(field));
   if(!gaps.length)return {status:'no-new-gaps',rounds:0};
-  const source=JSON.parse(data),row=source.parcels.find(p=>p.id===entity.id);
+  const source=JSON.parse(data),row=productionRows(source).find(p=>p.id===entity.id);
   need(row?.name!==row?.id,'Resolve object identity before research');
   const member=row.members.find(m=>m.id===(opt.member??row.members[0]?.id));
   need(member,'Unknown member');
